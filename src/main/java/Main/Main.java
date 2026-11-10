@@ -33,6 +33,7 @@ try {
 //    FriendshipService fsrv = new FriendshipService(friendshipRepo);
 
     // Network Service initialization
+    //test
     NetworkService nsrv = new NetworkService(usrv, fsrv);
 
     UI myUI = new UI(nsrv);
