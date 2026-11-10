@@ -1,0 +1,65 @@
+package Service;
+
+import Domain.Entities.User;
+import Domain.Validators.Exceptions.InvalidUserException;
+import Domain.Validators.Exceptions.ValidationException;
+import Domain.Validators.ValidatorInterface;
+import Repository.Exceptions.PersistenceException;
+import Repository.RepositoryInterface;
+import Service.Exceptions.ServiceException;
+
+import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+
+public class UserService extends AbstractService<String, User> {
+    ///
+    /// @param foreignInterface Interface to be used in the service
+    /// @param foreignValidator Validator to be used in the service
+    public UserService(RepositoryInterface<String, User> foreignInterface, ValidatorInterface<User> foreignValidator) {
+        super(foreignInterface, foreignValidator.andThen(t -> {
+            if(t.getFirstName() != null &&
+                    t.getLastName() != null &&
+                    !t.getFirstName().isEmpty() &&
+               !t.getLastName().isEmpty()
+
+            )
+                if(!Character.isUpperCase(t.getFirstName().charAt(0)) || !Character.isUpperCase(t.getLastName().charAt(0))) {
+                    throw new ValidationException("Numele si prenumele trebuie sa inceapa cu litera mare");
+                }
+        }));
+    }
+
+    ///
+    /// @param firstName First name of the User to be added
+    /// @param lastName First name of the User to be added
+    ///             Adds a user with the name firstName, if possible
+    /// @throws ServiceException otherwise
+    public void add(String firstName, String lastName){
+        try{
+            String id = java.util.UUID.randomUUID().toString().substring(0, 4);
+            User user = new User(id, firstName, lastName);
+            val.validate(user);
+
+            repo.add(user);
+
+        }catch (ValidationException iue){
+            throw new ServiceException(iue.getMessage());
+        }
+    }
+
+    ///
+    /// @return a stream of all the elements
+    @Override
+    public Stream<User> stream(){
+        return repo.stream();
+    }
+
+    ///
+    /// @param id id of the user to be searched for
+    /// @return the user, if found, null otherwise
+    @Override
+    public User findOne(String id){
+        return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("User does not exist"));
+    }
+}

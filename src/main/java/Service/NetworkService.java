@@ -1,0 +1,187 @@
+package Service;
+
+import Domain.Entities.Friendship;
+import Domain.Entities.FriendshipID;
+import Domain.Entities.User;
+import Repository.Exceptions.PersistenceException;
+
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
+
+public class NetworkService {
+
+    UserService usrv;
+    FriendshipService fsrv;
+
+    ///
+    /// @param usrv User service to be used in the network service
+    /// @param fsrv Friendship service to be used in the network service
+    public NetworkService(UserService usrv, FriendshipService fsrv) {
+        this.usrv = usrv;
+        this.fsrv = fsrv;
+    }
+
+    ///
+    /// @param firstName First name of the User to be added
+    /// @param lastName First name of the User to be added
+    ///             Adds a user with the fist name firstName and last name lastName, if possible
+    public void addUser(String firstName, String lastName){
+        usrv.add(firstName, lastName);
+    }
+
+    ///
+    /// @param id Identifier of the User to be removed
+    ///           Removes a user with the identifier id, if possible
+    public void removeUser(String id){
+        fsrv.removeAllFriendshipsWith(id);
+        usrv.remove(id);
+    }
+
+    ///
+    /// @return all users
+    public Iterable<User> getAllUsers(){
+        return usrv.getAll();
+    }
+
+    ///
+    /// @param fID Identifier of the Friendship to be added
+    ///            Adds a Friendship with the FriendshipID fID, if possible
+    public void addFriendship(FriendshipID fID){
+        fsrv.add(fID);
+    }
+
+    ///
+    /// @param fID Identifier of the Friendship to be removed
+    ///            Removes a Friendship with the FriendshipID fID, if possible
+    public void removeFriendship(FriendshipID fID){
+        fsrv.remove(fID);
+    }
+
+    ///
+    /// @return all friendships
+    public Iterable<Friendship> getAllFriendsihps(){
+        return fsrv.getAll();
+    }
+
+    ///
+    /// @return the adjacency list of the friendships
+    private Map<String, List<String>> getAdjacencyList(){
+        return usrv.stream()
+                .collect(Collectors
+                        .toMap(User::getID,
+                                user -> fsrv.stream()
+                                        .filter(f -> Objects.equals(f.getFirstUserID(), user.getID())
+                                                || Objects.equals(f.getSecondUserID(), user.getID()))
+                                        .map(f -> f.getOtherUserID(user.getID()))
+                                        .collect(Collectors.toList())));
+    }
+
+    ///
+    /// @return all the communities
+    public List<Set<String>> getAllCommunities(){
+        Map<String, List<String>> adjacencyList = this.getAdjacencyList();
+        Set<String> visited = new HashSet<>();
+        List<Set<String>> allCommunities = new ArrayList<>();
+
+        adjacencyList.keySet()
+                .stream()
+                .filter(visited::add)
+                .forEach(key -> {
+                    Set<String> currentCommunity = new HashSet<>();
+                    dfsRec(adjacencyList, visited, currentCommunity, key);
+                    allCommunities.add(currentCommunity);
+                });
+        return allCommunities;
+    }
+
+    ///
+    /// @return the number of communities
+    public long getNoOfCommunities(){
+//        Map<String, List<String>> adjacencyList = this.getAdjacencyList();
+//        Set<String> visited = new HashSet<>();
+
+//        return adjacencyList.keySet()
+//                .stream()
+//                .filter(key ->{
+//            if(visited.add(key)) {                       // if it already exists, it just ignores it
+//                dfsRec(adjacencyList, visited, key); // sau aici daca facem fara AtomicInteger
+//                return true;
+//            }
+//            return false;
+//        }).count();
+        return getAllCommunities().size();
+    }
+
+    ///
+    /// @return the most sociable community
+    public Set<String> getMostSociableCommunity(){
+        String startingPointPerson = null;
+
+        Map<String, List<String>> adjacencyList = this.getAdjacencyList();
+        Set<String> visited = new HashSet<>();
+        Set<String> currentCommunity = new HashSet<>();
+
+        Optional<String> keyMax =
+        adjacencyList.keySet().stream()
+                .max(Comparator
+                        .comparingInt(key -> dfsLongestPath(adjacencyList, new HashSet<>(), key)));
+
+        if(keyMax.isPresent()){
+            startingPointPerson = keyMax.get();
+        }
+
+        if(startingPointPerson != null) {
+            dfsRec(adjacencyList, visited, currentCommunity, startingPointPerson);
+        }
+        return visited;
+    }
+
+    ///
+    /// @param adj the friends of the current person
+    /// @param visited the visited friends of the current person
+    /// @param current the current person
+    private void dfsRec(Map<String, List<String>> adj, Set<String> visited, Set<String> currentCommunity, String current){
+        visited.add(current);
+        currentCommunity.add(current);
+//        adj.getOrDefault(current, Collections.emptyList()) // in caz ca nu exista key, dar nu ar trebui sa se intample
+        adj.get(current)
+                .stream()
+                .filter(v -> !visited.contains(v))
+                .forEach(v -> dfsRec(adj, visited, currentCommunity, v));
+    }
+
+    ///
+    /// @param adj the friends of the current person
+    /// @param visited the visited friends of the current person
+    /// @param current the current person
+    /// @return the longest path between two people
+    private int dfsLongestPath(Map<String, List<String>> adj, Set<String> visited, String current){
+        int greatestLength = 0;
+        visited.add(current);
+        for(String neighbor : adj.get(current)){
+            if(!visited.contains(neighbor)){
+                int currentLength =  1 + dfsLongestPath(adj, visited, neighbor);
+                if(currentLength > greatestLength){
+                    greatestLength = currentLength;
+                }
+            }
+        }
+        visited.remove(current);
+        return greatestLength;
+    }
+
+    ///
+    /// @param id id of the user to be searched for
+    /// @return the user, if found, null otherwise
+    public User findOneUser(String id){
+        return usrv.findOne(id);
+    }
+
+    ///
+    /// @param id id of the friendship to be searched for
+    /// @return the friendship, if found, null otherwise
+    public Friendship findOneFriendship(FriendshipID id){
+        return fsrv.findOne(id);
+    }
+}

@@ -1,0 +1,1 @@
+rootProject.name = "Lab_4_Gradle_Kotlin"

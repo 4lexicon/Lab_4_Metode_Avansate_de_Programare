@@ -1,0 +1,11 @@
+unnamed package
+Domain.Criteria
+Domain.Entities
+Domain.Validators
+Domain.Validators.Exceptions
+Repository
+Repository.Exceptions
+Service
+Service.Exceptions
+Tests
+UI

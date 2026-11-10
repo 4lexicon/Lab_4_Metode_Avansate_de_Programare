@@ -1,0 +1,64 @@
+package Service;
+
+import Domain.Entities.Friendship;
+import Domain.Entities.FriendshipID;
+import Domain.Entities.User;
+import Domain.Validators.ValidatorInterface;
+import Repository.Exceptions.PersistenceException;
+import Repository.RepositoryInterface;
+import Service.Exceptions.ServiceException;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class FriendshipService extends AbstractService<FriendshipID, Friendship> {
+    ///
+    /// @param foreignInterface Interface to be used in the service
+    /// @param foreignValidator Validator to be used in the service
+    public FriendshipService(RepositoryInterface<FriendshipID, Friendship> foreignInterface, ValidatorInterface<Friendship> foreignValidator) {
+        super(foreignInterface, foreignValidator);
+    }
+
+    ///
+    /// @param fID Identifier of the Friendship to be added
+    ///            Adds a Friendship with the identifier fID, if possible
+    /// @throws ServiceException otherwise
+    public void add(FriendshipID fID) {
+        try {
+            Friendship friendship = new Friendship(fID);
+            val.validate(friendship);
+            repo.add(friendship);
+        } catch (PersistenceException fpe) {
+            throw new ServiceException(fpe.getMessage());
+        }
+
+    }
+
+    ///
+    /// Removes all friendships of the user with the identifier userID
+    /// @param userID Identifier of the user whose friendships are to be removed
+    public void removeAllFriendshipsWith(String userID) {
+
+        repo.stream().filter(f -> Objects.equals(f.getID().getFirst(), userID) ||
+                Objects.equals(f.getID().getSecond(), userID))
+                .map(Friendship::getID) // sau chiar Entity::ID
+                .collect(Collectors.toList())
+                .forEach(repo::remove);
+    }
+
+    ///
+    /// @return a stream with all the elements
+    @Override
+    public Stream<Friendship> stream(){
+        return repo.stream();
+    }
+
+    ///
+    /// @param id id of the friendship to be searched for
+    /// @return the friendship, if found, null otherwise
+    @Override
+    public Friendship findOne(FriendshipID id){
+        return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("Friendship does not exist"));
+    }
+}
+
