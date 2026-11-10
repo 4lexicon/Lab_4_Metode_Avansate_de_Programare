@@ -32,7 +32,7 @@ try {
 //    UserService usrv = new UserService(userRepo);
 //    FriendshipService fsrv = new FriendshipService(friendshipRepo);
 
-    /// Network Service initialization
+    // Network Service initialization
     NetworkService nsrv = new NetworkService(usrv, fsrv);
 
     UI myUI = new UI(nsrv);
