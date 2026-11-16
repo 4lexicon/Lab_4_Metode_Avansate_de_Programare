@@ -9,6 +9,7 @@ import Repository.RepositoryInterface;
 import Service.Exceptions.ServiceException;
 
 import java.util.Optional;
+import java.util.Random;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -31,13 +32,16 @@ public class UserService extends AbstractService<String, User> {
     }
 
     ///
+    /// Adds a user with the name firstName, if possible
     /// @param firstName First name of the User to be added
     /// @param lastName First name of the User to be added
-    ///             Adds a user with the name firstName, if possible
     /// @throws ServiceException otherwise
     public void add(String firstName, String lastName){
         try{
-            String id = java.util.UUID.randomUUID().toString().substring(0, 4);
+
+//            String id = java.util.UUID.randomUUID().toString().substring(0, 4);
+            Random r  = new Random();
+            String id = Long.toString(r.nextLong(10000));
             User user = new User(id, firstName, lastName);
             val.validate(user);
 
@@ -59,7 +63,7 @@ public class UserService extends AbstractService<String, User> {
     /// @param id id of the user to be searched for
     /// @return the user, if found, null otherwise
     @Override
-    public User findOne(String id){
+    public Optional<User> findOne(String id){
         return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("User does not exist"));
     }
 }

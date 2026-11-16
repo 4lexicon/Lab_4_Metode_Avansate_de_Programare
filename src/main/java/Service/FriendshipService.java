@@ -57,8 +57,9 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
     /// @param id id of the friendship to be searched for
     /// @return the friendship, if found, null otherwise
     @Override
-    public Friendship findOne(FriendshipID id){
-        return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("Friendship does not exist"));
+    public Optional<Friendship> findOne(FriendshipID id){
+//        return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("Friendship does not exist"));
+        return repo.findOne(id);
     }
 }
 

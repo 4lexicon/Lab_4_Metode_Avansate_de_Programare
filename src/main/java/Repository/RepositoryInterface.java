@@ -21,14 +21,20 @@ public interface RepositoryInterface<ID, E extends Entity<ID>> {
     boolean exists(ID id);
 
     ///
+    /// Adds the entity, if possible
     /// @param e The entity to be added
-    ///          Adds the entity, if possible
-    void add(E e);
+    Optional<E> add(E e);
 
     ///
+    /// Removes the object, if possible
     /// @param id Identifier of the object to be removed
-    ///           Removes the object, if possible
-    void remove(ID id);
+    /// @return A container containing the object with the identifier id, empty otherwise
+    Optional<E> remove(ID id);
+
+    ///
+    /// @param entity The entity to be updated
+    /// @return A container containing the object with the identifier id, empty otherwise
+    Optional<E> update(E entity);
 
     ///
     /// @return the number of elements in the repository
@@ -48,24 +54,17 @@ public interface RepositoryInterface<ID, E extends Entity<ID>> {
     /// @param filter The filter to apply to the search
     /// @return an iterable with all the items that correspond to the filter
     default Iterable<E> findAll(Predicate<E> filter) {
-        List<E> finalList = new ArrayList<>();
-        getAll().forEach(e -> {
-            if(filter.test(e)){
-                finalList.add(e);
-            }
-        }
-        );
-        return finalList;
+        return stream().filter(filter).collect(Collectors.toList());
     }
 
     ///
     /// @param id the id of the element to be found
-    /// @return the element, if found, null otherwise
-    default E findOne(ID id){
+    /// @return the element, if found, empty otherwise
+    default Optional<E> findOne(ID id){
         return stream()
                 .filter(entity -> Objects.equals(entity.getID(), id))
-                .findFirst()
-                .orElse(null);
+                .findFirst();
+                // .orElse(null);
 
     }
 }

@@ -1,5 +1,6 @@
 package Service;
 
+import java.util.Optional;
 import java.util.stream.Stream;
 
 ///
@@ -7,8 +8,8 @@ import java.util.stream.Stream;
 /// @param <E> data type of the objects to be worked with in the service
 public interface ServiceInterface<ID, E>{
     ///
+    /// Removes the object with the identifier id, if possible
     /// @param id the identifier of the object to be removed
-    ///           Removes the object with the identifier id, if possible
     void remove(ID id);
 
     ///
@@ -21,5 +22,5 @@ public interface ServiceInterface<ID, E>{
 
     ///
     /// @return the element, if found, null otherwise
-    E findOne(ID id);
+    Optional<E> findOne(ID id);
 }

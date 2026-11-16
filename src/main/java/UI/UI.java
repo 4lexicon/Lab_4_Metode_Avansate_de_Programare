@@ -7,6 +7,7 @@ import Service.*;
 import Service.Exceptions.ServiceException;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class UI {
     public NetworkService nsrv;
@@ -99,7 +100,7 @@ public class UI {
                             try {
                                 nsrv.removeFriendship(new FriendshipID(myOption9, myOption10));
                                 System.out.println("Userul " + myOption9 + " nu mai este prieten cu Userul " + myOption10);
-                            } catch (PersistenceException | RepositoryException | ServiceException e) {
+                            } catch (PersistenceException | RepositoryException | ServiceException | ValidationException e) {
                                 System.out.println(e.getMessage());
                             }
                             break;

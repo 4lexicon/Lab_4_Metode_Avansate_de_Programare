@@ -3,7 +3,10 @@ import Domain.Entities.Entity;
 import Domain.Validators.ValidatorInterface;
 import Repository.*;
 import Repository.Exceptions.PersistenceException;
+import Repository.Exceptions.RepositoryException;
 import Service.Exceptions.ServiceException;
+
+import java.util.Optional;
 
 ///
 /// @param <ID> data type of the identifier of the objects to be worked with in the service
@@ -22,14 +25,18 @@ public abstract class AbstractService<ID, E extends Entity<ID>> implements Servi
     }
 
     ///
+    /// Removes the object with the identifier equal to id, if possible
     /// @param id Identifier of the object to be removed
-    ///           Removes the object with the identifier equal to id, if possible
     /// @throws ServiceException otherwise
     public void remove(ID id){
-        try{
-            repo.remove(id);
-        } catch (PersistenceException e) {
-            throw new ServiceException(e.getMessage());
+//        try{
+//            Optional<E> result = repo.remove(id);
+//        } catch (PersistenceException | RepositoryException e) {
+//            throw new ServiceException(e.getMessage());
+//        }
+        Optional<E> result = repo.remove(id);
+        if(result.isEmpty()){
+            throw new ServiceException("Nu exista obiect cu id-ul " + id);
         }
     }
 

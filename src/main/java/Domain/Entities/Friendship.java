@@ -12,6 +12,12 @@ public class Friendship extends Entity<FriendshipID>{
         super(fID);
         this.dateTime = LocalDateTime.now().withNano(0) ;
     }
+//
+    public Friendship(String id1, String id2) {
+        FriendshipID fID = new FriendshipID(id1, id2);
+        super(fID);
+        this.dateTime = LocalDateTime.now().withNano(0) ;
+    }
 
     ///
     /// @param fID identifier of the entity
@@ -76,4 +82,11 @@ public class Friendship extends Entity<FriendshipID>{
     public int hashCode() {
         return super.hashCode();
     }
+
+//    ///
+//    /// @return The FriendshipID as a string
+//    @Override
+//    public String toString(){
+//        return "(" + getFirstUserID() + ", " + getSecondUserID() + ")";
+//    }
 }

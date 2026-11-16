@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 ///
@@ -17,7 +18,7 @@ import java.util.function.Predicate;
 public class InMemoryRepository<ID, E extends Entity<ID>> implements RepositoryInterface<ID, E> {
 
     List<E> elements = new ArrayList<>();
-    private ValidatorInterface<E> validator;
+    ValidatorInterface<E> validator;
 
     ///
     /// @param validator Validator
@@ -51,8 +52,10 @@ public class InMemoryRepository<ID, E extends Entity<ID>> implements RepositoryI
     /// @param e Object to be added to the repository
     /// @throws IllegalArgumentException if the id or the entity is null
     /// @throws PersistenceException if the user with the id already exists
+    /// @return A container holding the entity, if found, an Empty otherwise
+
     @Override
-    public void add(E e) {
+    public Optional<E> add(E e) {
         if(e == null){
             throw new IllegalArgumentException("Illegal argument: " + e);
         }
@@ -61,6 +64,7 @@ public class InMemoryRepository<ID, E extends Entity<ID>> implements RepositoryI
             throw new PersistenceException("Entity already exists\n", new IOException("Entity already exists"));
         }
             elements.add(e); // merge bine?
+        return Optional.of(e);
     }
 
     ///
@@ -68,18 +72,32 @@ public class InMemoryRepository<ID, E extends Entity<ID>> implements RepositoryI
     /// @param id Identifier of the object to be removed from the repository
     /// @throws IllegalArgumentException if the id or the entity is null
     /// @throws PersistenceException if the object does not exist
-
+    /// @return A container holding the entity if found, an Empty otherwise
     @Override
-    public void remove(ID id) {
+    public Optional<E> remove(ID id) {
 
         if(id == null){
             throw new IllegalArgumentException("Illegal argument: " + id);
         }
+
+        Optional<E> entity = findOne(id);
+
         if(!this.exists(id)){
             throw new PersistenceException("User with this ID does not exist\n");
         }
+//        if(entity.isEmpty()){
+//            throw new PersistenceException("User with this ID does not exist\n");
+//        }
+        elements.removeIf(e -> Objects.equals(e.getID(), id));
+        return entity;
+    }
 
-         elements.removeIf(e -> Objects.equals(e.getID(), id));
+    ///
+    /// @param entity The entity to be updated
+    /// @return A container holding the entity, if found, an Empty otherwise
+    @Override
+    public Optional<E> update(E entity) {
+        return Optional.empty();
     }
 
     ///

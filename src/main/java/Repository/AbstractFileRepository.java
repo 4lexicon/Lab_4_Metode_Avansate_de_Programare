@@ -10,6 +10,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -35,18 +36,21 @@ public abstract class AbstractFileRepository<ID, E extends Entity<ID>> extends I
     /// Adds the entity to the repository (if it's validated) and writes the changes to file
     /// @param e - The entity to be added
     @Override
-    public void add(E e) {
-        super.add(e);
+    public Optional<E> add(E e) {
+        Optional<E> entity = super.add(e);
         writeAllToFile();
+        return entity;
     }
 
     ///
     /// Removes the entity with the identifier id (if it exists) and writes the changes to file
-    /// @param id - Identifier of the entity to be removed
+    /// @param id Identifier of the object to be removed from the repository
+    /// @return A container containing the entity, if found, an empty otherwise
     @Override
-    public void remove(ID id) {
-        super.remove(id);
+    public Optional<E> remove(ID id) {
+        Optional <E> entity = super.remove(id);
         writeAllToFile();
+        return entity;
     }
 
     ///
@@ -64,6 +68,7 @@ public abstract class AbstractFileRepository<ID, E extends Entity<ID>> extends I
     /// Reads from file
     /// @param fileName Name of the file to be read from
     /// @throws PersistenceException if the read could not be performed
+    /// @throws RepositoryException
     public void readFromFile(String fileName) {
         File f = new File(fileName);
         if(!f.exists()){
@@ -95,7 +100,7 @@ public abstract class AbstractFileRepository<ID, E extends Entity<ID>> extends I
 
     ///
     /// Writes to file
-    /// @throws PersistenceException if the write could not be performed
+    /// @throws RepositoryException if the write could not be performed
     public void writeAllToFile() {
         List<String> linii = elements.stream()
                 .map(this::createEntityAsString)

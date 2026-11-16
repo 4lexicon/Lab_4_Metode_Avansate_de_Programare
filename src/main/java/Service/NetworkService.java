@@ -23,16 +23,16 @@ public class NetworkService {
     }
 
     ///
+    /// Adds a user with the fist name firstName and last name lastName, if possible
     /// @param firstName First name of the User to be added
     /// @param lastName First name of the User to be added
-    ///             Adds a user with the fist name firstName and last name lastName, if possible
     public void addUser(String firstName, String lastName){
         usrv.add(firstName, lastName);
     }
 
     ///
+    /// Removes a user with the identifier id, if possible
     /// @param id Identifier of the User to be removed
-    ///           Removes a user with the identifier id, if possible
     public void removeUser(String id){
         fsrv.removeAllFriendshipsWith(id);
         usrv.remove(id);
@@ -45,15 +45,15 @@ public class NetworkService {
     }
 
     ///
+    /// Adds a Friendship with the FriendshipID fID, if possible
     /// @param fID Identifier of the Friendship to be added
-    ///            Adds a Friendship with the FriendshipID fID, if possible
     public void addFriendship(FriendshipID fID){
         fsrv.add(fID);
     }
 
     ///
+    /// Removes a Friendship with the FriendshipID fID, if possible
     /// @param fID Identifier of the Friendship to be removed
-    ///            Removes a Friendship with the FriendshipID fID, if possible
     public void removeFriendship(FriendshipID fID){
         fsrv.remove(fID);
     }
@@ -173,15 +173,15 @@ public class NetworkService {
 
     ///
     /// @param id id of the user to be searched for
-    /// @return the user, if found, null otherwise
-    public User findOneUser(String id){
+    /// @return A container holding the user, if found, an empty container otherwise
+    public Optional<User> findOneUser(String id){
         return usrv.findOne(id);
     }
 
     ///
     /// @param id id of the friendship to be searched for
-    /// @return the friendship, if found, null otherwise
-    public Friendship findOneFriendship(FriendshipID id){
+    /// @return A container holding the friendship, if found, an empty container otherwise
+    public Optional<Friendship> findOneFriendship(FriendshipID id){
         return fsrv.findOne(id);
     }
 }

@@ -6,6 +6,7 @@ import Domain.Validators.UserValidator;
 import Domain.Validators.ValidatorInterface;
 import Repository.*;
 import Repository.Exceptions.PersistenceException;
+import Repository.Exceptions.RepositoryException;
 import Service.FriendshipService;
 import Service.NetworkService;
 import Service.UserService;
@@ -38,7 +39,7 @@ try {
 
     UI myUI = new UI(nsrv);
     myUI.run();
-}catch(PersistenceException | ValidationException | UnsupportedOperationException e){
+}catch(PersistenceException | ValidationException | UnsupportedOperationException | RepositoryException e){
     System.out.println(e.getMessage());
 }
 }

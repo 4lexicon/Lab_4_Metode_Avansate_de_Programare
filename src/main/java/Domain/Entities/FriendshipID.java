@@ -64,4 +64,11 @@ public class FriendshipID{
     public int hashCode() {
         return Objects.hash(this.first, this.second);
     }
+
+    ///
+    /// @return The FriendshipID as a string
+    @Override
+    public String toString(){
+        return "(" + getFirst() + ", " + getSecond() + ")";
+    }
 }
