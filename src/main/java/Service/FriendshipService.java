@@ -2,11 +2,14 @@ package Service;
 
 import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
-import Domain.Entities.User;
 import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.PersistenceException;
+import Repository.FriendshipDbRepository;
 import Repository.RepositoryInterface;
 import Service.Exceptions.ServiceException;
+import util.paging.Page;
+import util.paging.Pageable;
+
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -60,6 +63,19 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
     public Optional<Friendship> findOne(FriendshipID id){
 //        return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("Friendship does not exist"));
         return repo.findOne(id);
+    }
+
+    ///
+    /// @param userId the user whose friends to be searched for
+    /// @param pageable the pageable that gives the rules
+    /// @return the page with the searched friendships
+    public Page<Friendship> findFriendsOnPage(Long userId, Pageable pageable){
+        if(repo instanceof FriendshipDbRepository dbRepo){
+            return dbRepo.findFriendsOnPage(userId, pageable);
+        }
+        else{
+            throw new UnsupportedOperationException("Not an instance of database repository");
+        }
     }
 }
 

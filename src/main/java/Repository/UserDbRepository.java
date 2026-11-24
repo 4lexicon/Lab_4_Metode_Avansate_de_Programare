@@ -3,14 +3,14 @@ package Repository;
 import Domain.Entities.User;
 import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.RepositoryException;
+import util.paging.Page;
+import util.paging.Pageable;
 
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Predicate;
 
-public class UserDbRepository extends InMemoryRepository<String, User> implements RepositoryInterface<String, User>{
+public class UserDbRepository extends InMemoryRepository<String, User> implements PagingRepositoryInterface<String, User> {
     String url, username,  password;
 
     ///
@@ -174,6 +174,42 @@ public class UserDbRepository extends InMemoryRepository<String, User> implement
             }
         } catch (SQLException e) {
             throw new RepositoryException("Eroare la findOne: " + e.getMessage(), e);
+        }
+    }
+
+    ///
+    /// @param pageable the pageable which dictates the rules
+    /// @return a page with the necessary users
+    @Override
+    public Page<User> findAllOnPage(Pageable pageable) {
+        if (pageable == null)
+            throw new IllegalArgumentException("entity must be not null");
+
+        String sql  = "SELECT * FROM users ORDER BY id LIMIT ? OFFSET ?";
+        String sql2 = "SELECT count(*) FROM users";
+        try (Connection connection = DriverManager.getConnection(url, username, password);
+             PreparedStatement ps = connection.prepareStatement(sql);
+             PreparedStatement ps2 = connection.prepareStatement(sql2)) {
+            ps.setLong(1, pageable.pageSize());
+            ps.setLong(2, pageable.offset());
+
+            ResultSet selectedUsersResultSet = ps.executeQuery();
+            ResultSet numberOfElementsResultSet = ps2.executeQuery();
+//            long totalNumberOfElements = Long.parseLong(numberOfElementsResultSet.toString());
+            long totalNumberOfElements = 0;
+            if(numberOfElementsResultSet.next())
+                totalNumberOfElements = numberOfElementsResultSet.getLong(1);
+            Collection<User> selectedUsers = new ArrayList<>();
+            while(selectedUsersResultSet.next()){
+                Integer i = selectedUsersResultSet.getInt("id");
+                String first_name = selectedUsersResultSet.getString("first_name");
+                String last_name = selectedUsersResultSet.getString("last_name");
+                User user = new User(i.toString(), first_name, last_name);
+                selectedUsers.add(user);
+            }
+            return new Page<>(selectedUsers, totalNumberOfElements);
+        } catch (SQLException e) {
+            throw new RepositoryException("Eroare la findAllOnPage: " + e.getMessage(), e);
         }
     }
 }

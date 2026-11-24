@@ -10,7 +10,7 @@ public class FriendshipID{
     /// @param first identitifier of the first friend
     /// @param second identitifier of the second friend
     public FriendshipID(String first, String second) {
-       if(first.compareTo(second) < 0){
+        if(Long.parseLong(first) < (Long.parseLong(second))){
            this.first = first;
            this.second = second;
        }

@@ -1,19 +1,19 @@
 package Service;
 
 import Domain.Entities.User;
-import Domain.Validators.Exceptions.InvalidUserException;
 import Domain.Validators.Exceptions.ValidationException;
 import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.PersistenceException;
+import Repository.PagingRepositoryInterface;
 import Repository.RepositoryInterface;
 import Service.Exceptions.ServiceException;
-
+import util.paging.Page;
+import util.paging.Pageable;
 import java.util.Optional;
 import java.util.Random;
-import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-public class UserService extends AbstractService<String, User> {
+public class UserService extends AbstractService<String, User> implements ServiceInterface<String, User> {
     ///
     /// @param foreignInterface Interface to be used in the service
     /// @param foreignValidator Validator to be used in the service
@@ -65,5 +65,17 @@ public class UserService extends AbstractService<String, User> {
     @Override
     public Optional<User> findOne(String id){
         return Optional.ofNullable(repo.findOne(id)).orElseThrow(() -> new PersistenceException("User does not exist"));
+    }
+
+    ///
+    /// @param pageable the object which gives the
+    /// @return the Page with the users
+    public Page<User> findAllOnPage(Pageable pageable){
+        if(repo instanceof PagingRepositoryInterface<String, User> pagingRepo){
+            return pagingRepo.findAllOnPage(pageable);
+        }
+        else{
+            throw new UnsupportedOperationException("Not a paging repository");
+        }
     }
 }

@@ -3,8 +3,15 @@ package Service;
 import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
 import Domain.Entities.User;
+import Domain.Validators.FriendshipValidator;
+import Domain.Validators.UserValidator;
+import Repository.*;
 import Repository.Exceptions.PersistenceException;
+import util.paging.Page;
+import util.paging.Pageable;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
@@ -13,6 +20,8 @@ public class NetworkService {
 
     UserService usrv;
     FriendshipService fsrv;
+    Properties properties = new Properties();
+    int pageSize;
 
     ///
     /// @param usrv User service to be used in the network service
@@ -20,6 +29,27 @@ public class NetworkService {
     public NetworkService(UserService usrv, FriendshipService fsrv) {
         this.usrv = usrv;
         this.fsrv = fsrv;
+        try(InputStream stream = getClass().getClassLoader().getResourceAsStream("config.properties")) {
+            if(stream == null){
+                throw new PersistenceException("Fisierul nu a fost gasit");
+            }
+
+            properties.load(stream);
+            String repositoryPageSizeString = properties.getProperty("db.pageSize");
+
+            if(repositoryPageSizeString == null){
+                throw new PersistenceException("Tipul repository-ului este invalid!");
+            }
+
+            this.pageSize = Integer.parseInt(repositoryPageSizeString);
+
+        }
+        catch(IllegalArgumentException iae){
+            throw new PersistenceException("Argument invalid: " + iae.getMessage(), iae);
+        }
+        catch (IOException ioe) {
+            throw new PersistenceException("Eroare de citire: " + ioe.getMessage() , ioe);
+        }
     }
 
     ///
@@ -184,4 +214,32 @@ public class NetworkService {
     public Optional<Friendship> findOneFriendship(FriendshipID id){
         return fsrv.findOne(id);
     }
+
+    ///
+    /// @param page the page number from which we extract the information
+    /// @return the Page with the users
+    public Page<User> findAllUsersOnPage(int page){
+        Pageable pageable = new Pageable(page, this.pageSize);
+        if(pageable.pageNumber() < 0 || pageable.pageSize() <= 0){
+            throw new IllegalArgumentException("Page number is < 0 or pageSize is <= 0");
+        }
+        Page<User> pg = usrv.findAllOnPage(pageable);
+        return pg.totalNumberOfElements() == 0 ? new Page<User>(Collections.emptyList(), 0) : usrv.findAllOnPage(pageable);
+    }
+
+    ///
+    /// @param userId the user whose friends to be searched for
+    /// @param page the page on which to find the friends
+    /// @return the page with the searched friendships
+    public Page<Friendship> findFriendsOnPage(Long userId, int page){
+        Pageable pageable = new Pageable(page, this.pageSize);
+        if(pageable.pageNumber() < 0 || pageable.pageSize() <= 0){
+            throw new IllegalArgumentException("Page number is < 0 or pageSize is <= 0");
+        }
+
+
+        Page<Friendship> pg = fsrv.findFriendsOnPage(userId, pageable);
+        return pg.totalNumberOfElements() == 0 ? new Page<Friendship>(Collections.emptyList(), 0) : fsrv.findFriendsOnPage(userId, pageable);
+    }
+
 }

@@ -4,15 +4,18 @@ import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
 import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.RepositoryException;
+import util.paging.Page;
+import util.paging.Pageable;
 
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Friendship> implements RepositoryInterface<FriendshipID, Friendship>{
+public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Friendship> implements RepositoryInterface<FriendshipID, Friendship> {
     String url, username,  password;
 
     ///
@@ -177,6 +180,46 @@ public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Fri
         } catch (SQLException e) {
             throw new RepositoryException("Eroare la findOne: " + e.getMessage(), e);
         }
+    }
+
+    ///
+    /// @param userId the user whose friends to be found
+    /// @param pageable the pageable which gives the rules
+    /// @return a Page containing all the searched Friendships
+    public Page<Friendship> findFriendsOnPage(Long userId, Pageable pageable){
+        Collection<Friendship> friendships = new ArrayList<>();
+        long noOfElements = 0;
+        String sql = "SELECT DISTINCT id1, id2, friends_from, COUNT(*) OVER() FROM friendships JOIN users ON (id1 = ? OR id2 = ?) AND id = ? ORDER BY id1, id2 LIMIT ? OFFSET ?";
+        try (Connection connection = DriverManager.getConnection(url, username, password);
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setLong(1, userId);
+            ps.setLong(2, userId);
+            ps.setLong(3, userId);
+            ps.setLong(4, pageable.pageSize());
+            ps.setLong(5, pageable.offset());
+            ResultSet friendshipsResultSet = ps.executeQuery();
+
+            while(friendshipsResultSet.next()){
+                noOfElements = friendshipsResultSet.getLong("count");
+                Long id1 = friendshipsResultSet.getLong("id1");
+                Long id2 = friendshipsResultSet.getLong("id2");
+                Timestamp timestamp = friendshipsResultSet.getTimestamp("friends_from");
+
+//                LocalDateTime localDateTime = LocalDateTime.ofInstant(timestamp.toInstant(), ZoneId.systemDefault());
+
+                FriendshipID friendshipID = new FriendshipID(id1.toString(), id2.toString());
+                Friendship friendship = new Friendship(friendshipID, timestamp.toLocalDateTime());
+                friendships.add(friendship);
+//                System.out.println(friendship.getFirstUserID() + " " + friendship.getSecondUserID() + " ");
+
+            }
+
+//            System.out.println(noOfElements);
+            return new Page<>(friendships, noOfElements);
+        } catch (SQLException e) {
+            throw new RepositoryException("Eroare la findFriendsOnPage: " + e.getMessage(), e);
+        }
+
     }
 
 }

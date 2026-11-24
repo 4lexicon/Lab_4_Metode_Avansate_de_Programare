@@ -1,10 +1,16 @@
 package UI;
+import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
+import Domain.Entities.User;
 import Domain.Validators.Exceptions.ValidationException;
 import Repository.Exceptions.PersistenceException;
 import Repository.Exceptions.RepositoryException;
 import Service.*;
 import Service.Exceptions.ServiceException;
+import util.paging.Page;
+import util.paging.Pageable;
+
+import java.util.Objects;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -24,6 +30,8 @@ public class UI {
             System.out.println("2.Friendship operations");
             System.out.println("3.Get number of communities");
             System.out.println("4.Get biggest community (comm with the longest road)");
+            System.out.println("5.List of USERS");
+            System.out.println("6.List of FRIENDSHIPS of USER");
             System.out.println("a.GetAll Users and Friendships");
             System.out.println("0.Exit");
             String myOption = myScanner.nextLine();
@@ -119,8 +127,65 @@ public class UI {
                     );
                     System.out.println();
                     break;
-                default:
-                    System.out.println("Comanda necunoscuta");
+                case "5":
+                    int pageNumber = 1;
+                    System.out.println("List of USERS:");
+                    if(nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size() == 0){
+                        System.out.println("There are no users");
+                        break;
+                    }
+                    long totalNumberOfPages = (nsrv.findAllUsersOnPage(pageNumber).totalNumberOfElements() / nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size()) + (nsrv.findAllUsersOnPage(pageNumber).totalNumberOfElements() % nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size() == 0 ? 0 : 1);
+                    while(true){
+                        Page<User> pageWithUsers = nsrv.findAllUsersOnPage(pageNumber);
+
+                        for(User user : pageWithUsers.elementsOnPage()){
+                            System.out.println("ID: " + user.getID() + " First Name: " + user.getFirstName() + " Last Name: " + user.getLastName());
+                        }
+
+                        System.out.println("Page " + pageNumber + " of " + totalNumberOfPages);
+
+                        String nextOrPrevious = myScanner.nextLine();
+                        if(Objects.equals(nextOrPrevious, "n")){
+                            pageNumber++;
+                        }
+                        else if(Objects.equals(nextOrPrevious, "p")){
+                            pageNumber--;
+                        }
+                        else if(Objects.equals(nextOrPrevious, "e")){
+                            break;
+                        }
+                    }
+                    break;
+                case "6":
+                    int pageNumberFriendships = 1;
+                    System.out.println("Id whose friends to be searched for: ");
+                    String id = myScanner.nextLine();
+                    long totalNumberOfPagesFriendships = 0;
+//                    System.out.println((nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements()));// / nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size()) + (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() % nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() == 0 ? 0 : 1));
+                    if(nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() != 0){
+                        totalNumberOfPagesFriendships = (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() / nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size()) + (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() % nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() == 0 ? 0 : 1);
+                    }
+
+                    while(true) {
+                        Page<Friendship> pageWithFriends = nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships);
+
+                        for(Friendship friendship : pageWithFriends.elementsOnPage()){
+                            System.out.println("ID1: " + friendship.getFirstUserID() + " ID2: " + friendship.getSecondUserID() + " since " + friendship.getDateTime());
+                        }
+
+                        System.out.println("Page " + (totalNumberOfPagesFriendships == 0 ? 0 : pageNumberFriendships) + " of " + totalNumberOfPagesFriendships);
+                        String nextOrPrevious = myScanner.nextLine();
+                        if (Objects.equals(nextOrPrevious, "n")) {
+                            pageNumberFriendships++;
+                        } else if (Objects.equals(nextOrPrevious, "p")) {
+                            pageNumberFriendships--;
+                        } else if (Objects.equals(nextOrPrevious, "e")) {
+                            break;
+                        }
+                    }
+                        break;
+              default:
+                        System.out.println("Comanda necunoscuta");
             }
         }
     }

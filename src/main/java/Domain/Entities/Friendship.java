@@ -12,11 +12,24 @@ public class Friendship extends Entity<FriendshipID>{
         super(fID);
         this.dateTime = LocalDateTime.now().withNano(0) ;
     }
-//
+
+    ///
+    /// @param id1 identifier of the first user
+    /// @param id2 identifier of the second user
     public Friendship(String id1, String id2) {
         FriendshipID fID = new FriendshipID(id1, id2);
         super(fID);
         this.dateTime = LocalDateTime.now().withNano(0) ;
+    }
+
+    ///
+    /// @param id1 identifier of the first user
+    /// @param id2 identifier of the second user
+    /// @param dateTime the starting date of the friendship
+    public Friendship(String id1, String id2, LocalDateTime dateTime) {
+        FriendshipID fID = new FriendshipID(id1, id2);
+        super(fID);
+        this.dateTime = dateTime;
     }
 
     ///
