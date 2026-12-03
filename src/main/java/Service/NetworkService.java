@@ -3,17 +3,13 @@ package Service;
 import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
 import Domain.Entities.User;
-import Domain.Validators.FriendshipValidator;
-import Domain.Validators.UserValidator;
-import Repository.*;
 import Repository.Exceptions.PersistenceException;
-import util.paging.Page;
-import util.paging.Pageable;
+import helpers.paging.Page;
+import helpers.paging.Pageable;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 public class NetworkService {

@@ -7,8 +7,9 @@ import Repository.Exceptions.PersistenceException;
 import Repository.PagingRepositoryInterface;
 import Repository.RepositoryInterface;
 import Service.Exceptions.ServiceException;
-import util.paging.Page;
-import util.paging.Pageable;
+import helpers.ObserverPattern.Observer;
+import helpers.paging.Page;
+import helpers.paging.Pageable;
 import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Stream;
@@ -77,5 +78,20 @@ public class UserService extends AbstractService<String, User> implements Servic
         else{
             throw new UnsupportedOperationException("Not a paging repository");
         }
+    }
+
+    @Override
+    public void addObserver(Observer observer) {
+        observerList.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observerList.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers() {
+        observerList.stream().forEach(Observer::update);
     }
 }

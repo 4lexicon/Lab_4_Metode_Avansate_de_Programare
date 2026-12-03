@@ -1,4 +1,4 @@
-package util.paging;
+package helpers.paging;
 
 import java.util.Collection;
 

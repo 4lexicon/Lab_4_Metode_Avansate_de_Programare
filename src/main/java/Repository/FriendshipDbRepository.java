@@ -4,15 +4,12 @@ import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
 import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.RepositoryException;
-import util.paging.Page;
-import util.paging.Pageable;
+import helpers.paging.Page;
+import helpers.paging.Pageable;
 
 import java.sql.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Predicate;
 
 public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Friendship> implements RepositoryInterface<FriendshipID, Friendship> {
@@ -29,6 +26,7 @@ public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Fri
         this.username = username;
         this.password = password;
     }
+
 
     ///
     /// @param friendshipID identifier of the object to be checked for existence
@@ -141,7 +139,8 @@ public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Fri
             while (resultSet.next()) {
                 String id1 = resultSet.getString("id1");
                 String id2 = resultSet.getString("id2");
-                Friendship friendship = new Friendship(id1, id2);
+                Timestamp timestamp = resultSet.getTimestamp("friends_from");
+                Friendship friendship = new Friendship(id1, id2, timestamp.toLocalDateTime());
                 friendships.add(friendship);
             }
         } catch (SQLException e) {

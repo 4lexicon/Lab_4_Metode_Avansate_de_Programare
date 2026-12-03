@@ -7,8 +7,9 @@ import Repository.Exceptions.PersistenceException;
 import Repository.FriendshipDbRepository;
 import Repository.RepositoryInterface;
 import Service.Exceptions.ServiceException;
-import util.paging.Page;
-import util.paging.Pageable;
+import helpers.ObserverPattern.Observer;
+import helpers.paging.Page;
+import helpers.paging.Pageable;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -23,8 +24,8 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
     }
 
     ///
+    /// Adds a Friendship with the identifier fID, if possible
     /// @param fID Identifier of the Friendship to be added
-    ///            Adds a Friendship with the identifier fID, if possible
     /// @throws ServiceException otherwise
     public void add(FriendshipID fID) {
         try {
@@ -50,6 +51,7 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
     }
 
     ///
+    /// Turns all the Friendships into a stream
     /// @return a stream with all the elements
     @Override
     public Stream<Friendship> stream(){
@@ -57,6 +59,7 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
     }
 
     ///
+    /// Finds the first Friendship with the identifier id
     /// @param id id of the friendship to be searched for
     /// @return the friendship, if found, null otherwise
     @Override
@@ -76,6 +79,22 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
         else{
             throw new UnsupportedOperationException("Not an instance of database repository");
         }
+    }
+
+
+    @Override
+    public void addObserver(Observer observer) {
+        observerList.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observerList.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers() {
+        observerList.stream().forEach(Observer::update);
     }
 }
 

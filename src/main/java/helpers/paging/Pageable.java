@@ -1,4 +1,4 @@
-package util.paging;
+package helpers.paging;
 
 ///
 /// @param pageNumber the number of the page
@@ -7,7 +7,7 @@ public record Pageable(int pageNumber, int pageSize) {
     ///
     /// @return the offset on the page
     public int offset() {
-        return (pageNumber - 1) * pageSize;
+        return (pageNumber) * pageSize;
     }
 
     ///

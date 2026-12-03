@@ -1,5 +1,5 @@
 package Domain.Entities;
-
+// could've used Tuple instead of FriendshipID pretty much everywhere
 import java.util.Objects;
 
 public class FriendshipID{

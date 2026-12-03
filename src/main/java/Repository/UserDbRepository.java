@@ -3,8 +3,8 @@ package Repository;
 import Domain.Entities.User;
 import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.RepositoryException;
-import util.paging.Page;
-import util.paging.Pageable;
+import helpers.paging.Page;
+import helpers.paging.Pageable;
 
 import java.sql.*;
 import java.util.*;

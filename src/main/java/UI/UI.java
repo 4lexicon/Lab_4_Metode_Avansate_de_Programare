@@ -7,17 +7,17 @@ import Repository.Exceptions.PersistenceException;
 import Repository.Exceptions.RepositoryException;
 import Service.*;
 import Service.Exceptions.ServiceException;
-import util.paging.Page;
-import util.paging.Pageable;
+import helpers.paging.Page;
 
 import java.util.Objects;
 import java.util.Scanner;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class UI {
     public NetworkService nsrv;
 
+    ///
+    /// @param nsrv the network service to be used
     public UI(NetworkService nsrv){
         this.nsrv = nsrv;
     }
@@ -128,13 +128,13 @@ public class UI {
                     System.out.println();
                     break;
                 case "5":
-                    int pageNumber = 1;
+                    int pageNumber = 0;
                     System.out.println("List of USERS:");
                     if(nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size() == 0){
                         System.out.println("There are no users");
                         break;
                     }
-                    long totalNumberOfPages = (nsrv.findAllUsersOnPage(pageNumber).totalNumberOfElements() / nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size()) + (nsrv.findAllUsersOnPage(pageNumber).totalNumberOfElements() % nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size() == 0 ? 0 : 1);
+                    long totalNumberOfPages = (nsrv.findAllUsersOnPage(pageNumber).totalNumberOfElements() / nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size()) + (nsrv.findAllUsersOnPage(pageNumber).totalNumberOfElements() % nsrv.findAllUsersOnPage(pageNumber).elementsOnPage().size() == 0 ? 0 : 1) - 1;
                     while(true){
                         Page<User> pageWithUsers = nsrv.findAllUsersOnPage(pageNumber);
 
@@ -157,13 +157,13 @@ public class UI {
                     }
                     break;
                 case "6":
-                    int pageNumberFriendships = 1;
+                    int pageNumberFriendships = 0;
                     System.out.println("Id whose friends to be searched for: ");
                     String id = myScanner.nextLine();
                     long totalNumberOfPagesFriendships = 0;
 //                    System.out.println((nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements()));// / nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size()) + (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() % nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() == 0 ? 0 : 1));
                     if(nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() != 0){
-                        totalNumberOfPagesFriendships = (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() / nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size()) + (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() % nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() == 0 ? 0 : 1);
+                        totalNumberOfPagesFriendships = (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() / nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size()) + (nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).totalNumberOfElements() % nsrv.findFriendsOnPage(Long.parseLong(id), pageNumberFriendships).elementsOnPage().size() == 0 ? 0 : 1) - 1;
                     }
 
                     while(true) {
@@ -173,7 +173,7 @@ public class UI {
                             System.out.println("ID1: " + friendship.getFirstUserID() + " ID2: " + friendship.getSecondUserID() + " since " + friendship.getDateTime());
                         }
 
-                        System.out.println("Page " + (totalNumberOfPagesFriendships == 0 ? 0 : pageNumberFriendships) + " of " + totalNumberOfPagesFriendships);
+                        System.out.println("Page " + /*(totalNumberOfPagesFriendships == 0 ? 0 : pageNumberFriendships)*/ pageNumberFriendships + " of " + totalNumberOfPagesFriendships);
                         String nextOrPrevious = myScanner.nextLine();
                         if (Objects.equals(nextOrPrevious, "n")) {
                             pageNumberFriendships++;

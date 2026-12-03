@@ -6,8 +6,6 @@ import Domain.Entities.User;
 import Domain.Validators.FriendshipValidator;
 import Domain.Validators.UserValidator;
 import Repository.Exceptions.PersistenceException;
-
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.EnumMap;

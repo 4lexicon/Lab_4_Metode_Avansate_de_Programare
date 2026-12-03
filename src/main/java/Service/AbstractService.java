@@ -2,19 +2,22 @@ package Service;
 import Domain.Entities.Entity;
 import Domain.Validators.ValidatorInterface;
 import Repository.*;
-import Repository.Exceptions.PersistenceException;
-import Repository.Exceptions.RepositoryException;
 import Service.Exceptions.ServiceException;
+import helpers.ObserverPattern.Observable;
+import helpers.ObserverPattern.Observer;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 ///
 /// @param <ID> data type of the identifier of the objects to be worked with in the service
 /// @param <E> data type of the objects to be worked with in the service
-public abstract class AbstractService<ID, E extends Entity<ID>> implements ServiceInterface<ID, E>{
+public abstract class AbstractService<ID, E extends Entity<ID>> implements ServiceInterface<ID, E>, Observable {
 
     RepositoryInterface<ID, E> repo;
     ValidatorInterface<E> val;
+    List<Observer> observerList = new ArrayList<>();
 
     ///
     /// @param foreignInterface The interface to be used in the service
@@ -45,4 +48,5 @@ public abstract class AbstractService<ID, E extends Entity<ID>> implements Servi
     public Iterable<E> getAll(){
         return repo.getAll();
     }
+
 }
