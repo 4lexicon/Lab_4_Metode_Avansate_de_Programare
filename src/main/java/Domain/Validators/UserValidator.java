@@ -1,7 +1,6 @@
 package Domain.Validators;
 
 import Domain.Entities.User;
-import Domain.Validators.Exceptions.InvalidUserException;
 import Domain.Validators.Exceptions.ValidationException;
 
 public class UserValidator extends AbstractValidator<User> {
@@ -15,7 +14,7 @@ public class UserValidator extends AbstractValidator<User> {
     @Override
     public void validate(User u){
         super.validate();
-        if(u.getID() == null){
+        if(u.getId() == null){
             errors.append("ID-ul nu poate fi null.\n");
         }
         if(u.getFirstName().isEmpty()){

@@ -20,7 +20,7 @@ public class FriendRequest extends Entity<Long>{
         this.date = (date != null ? date : LocalDateTime.now());
     }
 
-    public Long getID() {
+    public Long getId() {
         return id;
     }
 

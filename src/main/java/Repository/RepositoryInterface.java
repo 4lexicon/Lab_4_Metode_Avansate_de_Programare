@@ -2,8 +2,6 @@ package Repository;
 
 import Domain.Entities.Entity;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -62,7 +60,7 @@ public interface RepositoryInterface<ID, E extends Entity<ID>> {
     /// @return the element, if found, empty otherwise
     default Optional<E> findOne(ID id){
         return stream()
-                .filter(entity -> Objects.equals(entity.getID(), id))
+                .filter(entity -> Objects.equals(entity.getId(), id))
                 .findFirst();
                 // .orElse(null);
 

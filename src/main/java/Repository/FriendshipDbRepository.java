@@ -47,7 +47,7 @@ public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Fri
         if (friendship == null)
             throw new IllegalArgumentException("entity must be not null");
         validator.validate(friendship);
-        if (findOne(friendship.getID()).isPresent())
+        if (findOne(friendship.getId()).isPresent())
             return Optional.of(friendship);
         String sql = "INSERT INTO friendships (id1, id2, friends_from) VALUES (?, ?, ?)";
         try (Connection connection = DriverManager.getConnection(url, username, password);

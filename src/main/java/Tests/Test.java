@@ -21,7 +21,7 @@ public class Test {
 
     private void runEntitiesTests(){
         User user = new User("1111", "Ana", "Anica");
-        assert(Objects.equals(user.getID(), "1111"));
+        assert(Objects.equals(user.getId(), "1111"));
         assert(Objects.equals(user.getFirstName(), "Ana"));
         assert(Objects.equals(user.getLastName(), "Anica"));
 
@@ -32,9 +32,9 @@ public class Test {
 
         Friendship friendship = new Friendship(fID, LocalDateTime.now());
 
-        assert(Objects.equals(friendship.getID(), fID));
-        assert(Objects.equals(friendship.getID().getFirst(), fID.getFirst()));
-        assert(Objects.equals(friendship.getID().getSecond(), fID.getSecond()));
+        assert(Objects.equals(friendship.getId(), fID));
+        assert(Objects.equals(friendship.getId().getFirst(), fID.getFirst()));
+        assert(Objects.equals(friendship.getId().getSecond(), fID.getSecond()));
 
 
     }
@@ -116,7 +116,7 @@ public class Test {
         assert(userRepo.size() == 1);
         for( var v : userRepo.getAll()){
 
-            System.out.println(v.getID());
+            System.out.println(v.getId());
             System.out.println(v.getFirstName());
             System.out.println(v.getLastName());
         }

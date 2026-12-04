@@ -1,5 +1,6 @@
 package Repository;
 
+import Domain.Entities.FriendRequest;
 import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
 import Domain.Entities.User;
@@ -19,8 +20,10 @@ public class RepositoryFactory {
     private Properties properties = new Properties();
     private Map<RepositoryType, Supplier<RepositoryInterface<String, User>>> userMap = new EnumMap<>(RepositoryType.class);
     private Map<RepositoryType, Supplier<RepositoryInterface<FriendshipID, Friendship>>> friendshipMap = new EnumMap<>(RepositoryType.class);
+    private Map<RepositoryType, Supplier<RepositoryInterface<Long, FriendRequest>>> friendRequestMap = new EnumMap<>(RepositoryType.class);
     private RepositoryInterface<String, User> userRepositoryInterface = null;
     private RepositoryInterface<FriendshipID, Friendship> friendshipRepositoryInterface = null;
+    private RepositoryInterface<Long, FriendRequest> friendRequstRepositoryInterface = null;
 
     /// Constructor for the RepositoryFactory
     /// @throws PersistenceException if the creation of the repository was impossible
@@ -45,6 +48,9 @@ public class RepositoryFactory {
             friendshipMap.put(RepositoryType.MEMORY, () -> new FriendshipInMemoryRepository(new FriendshipValidator(createUserRepository())));
             friendshipMap.put(RepositoryType.FILE, () -> new FriendshipFileRepository(new FriendshipValidator(createUserRepository()), properties.getProperty("file.friendshipsFilePath")));
             friendshipMap.put(RepositoryType.DATABASE, () -> new FriendshipDbRepository(new FriendshipValidator(createUserRepository()), properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password")));
+
+
+            friendRequestMap.put(RepositoryType.DATABASE, () -> new FriendRequestDbRepository());
 
 
         }
@@ -75,6 +81,16 @@ public class RepositoryFactory {
             friendshipRepositoryInterface = friendshipMap.get(repositoryType).get();
         }
         return friendshipRepositoryInterface;
+    }
+
+    ///
+    /// @return Returns a repository of friendships
+    /// @throws PersistenceException if the creation of the repository is impossible
+    public RepositoryInterface<Long, FriendRequest> createFriendRequestRepository(){
+        if(friendRequstRepositoryInterface == null){
+            friendRequstRepositoryInterface = friendRequestMap.get(repositoryType).get();
+        }
+        return friendRequstRepositoryInterface;
     }
 
 }

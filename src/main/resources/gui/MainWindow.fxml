@@ -25,8 +25,8 @@
                <TableColumn prefWidth="154.66668701171875" text="Friends Since" />
            </columns>
          </TableView>
-         <Button fx:id="prevButton" layoutX="14.0" layoutY="576.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="49.0" text="Prev" />
-         <Button fx:id="nextButton" layoutX="142.0" layoutY="576.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="50.0" text="Next" />
+         <Button fx:id="prevButtonFriendRequests" layoutX="14.0" layoutY="576.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="49.0" text="Prev" />
+         <Button fx:id="nextButtonFriendRequests" layoutX="142.0" layoutY="576.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="50.0" text="Next" />
          <TableView fx:id="friendRequestsTable" layoutX="14.0" layoutY="414.0" prefHeight="154.0" prefWidth="491.0">
             <columns>
                <TableColumn prefWidth="75.0" text="ID" />
@@ -34,18 +34,19 @@
                <TableColumn prefWidth="86.66664123535156" text="Last Name" />
             </columns>
          </TableView>
-         <Button fx:id="addButton" layoutX="20.0" layoutY="4.0" mnemonicParsing="false" text="Add User" />
-         <Button fx:id="editButton" layoutX="90.0" layoutY="4.0" mnemonicParsing="false" text="Edit User" />
-         <Button fx:id="deleteButton" layoutX="160.0" layoutY="4.0" mnemonicParsing="false" text="Delete User" />
-         <Label fx:id="pageLabel" layoutX="76.0" layoutY="580.0" text="Page x of y" />
-         <Button fx:id="prevButton" layoutX="13.0" layoutY="379.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="49.0" text="Prev" />
-         <Label fx:id="pageLabel" layoutX="63.0" layoutY="383.0" text="Page x of y" />
-         <Button fx:id="nextButton" layoutX="142.0" layoutY="379.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="50.0" text="Next" />
-         <Button fx:id="prevButton" layoutX="14.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="49.0" text="Prev" />
-         <Label fx:id="pageLabel" layoutX="76.0" layoutY="191.0" text="Page x of y" />
-         <Button fx:id="nextButton" layoutX="142.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="50.0" text="Next" />
-         <Button fx:id="addButton" layoutX="259.0" layoutY="5.0" mnemonicParsing="false" text="Add FRQ" />
-         <Button fx:id="editButton" layoutX="331.0" layoutY="5.0" mnemonicParsing="false" text="Edit FRQ" />
-         <Button fx:id="deleteButton" layoutX="405.0" layoutY="5.0" mnemonicParsing="false" text="Delete FRQ" />
+         <Button fx:id="addButtonUsers" layoutX="20.0" layoutY="4.0" mnemonicParsing="false" text="Add U" />
+         <Button fx:id="editButtonUsers" layoutX="76.0" layoutY="4.0" mnemonicParsing="false" text="Edit U" />
+         <Button fx:id="deleteButtonUsers" layoutX="129.0" layoutY="4.0" mnemonicParsing="false" text="Del U" />
+         <Label fx:id="pageLabelFriendRequests" layoutX="76.0" layoutY="580.0" text="Page x of y" />
+         <Button fx:id="prevButtonFriendships" layoutX="13.0" layoutY="379.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="49.0" text="Prev" />
+         <Label fx:id="pageLabelFriendships" layoutX="76.0" layoutY="383.0" text="Page x of y" />
+         <Button fx:id="nextButtonFriendships" layoutX="142.0" layoutY="379.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="50.0" text="Next" />
+         <Button fx:id="prevButtonUsers" layoutX="14.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="49.0" text="Prev" />
+         <Label fx:id="pageLabelUsers" layoutX="76.0" layoutY="191.0" text="Page x of y" />
+         <Button fx:id="nextButtonUsers" layoutX="142.0" layoutY="187.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="50.0" text="Next" />
+         <Button fx:id="addButtonFriendRequests" layoutX="307.0" layoutY="5.0" mnemonicParsing="false" text="Add FRQ" />
+         <Button fx:id="editButtonFriendRequests" layoutX="379.0" layoutY="5.0" mnemonicParsing="false" text="Edit FRQ" />
+         <Button fx:id="deleteButtonFriendRequests" layoutX="444.0" layoutY="5.0" mnemonicParsing="false" text="Del FRQ" />
+         <Button fx:id="deleteButtonFriendships" layoutX="226.0" layoutY="4.0" mnemonicParsing="false" text="Del F" />
       </children></AnchorPane>
 </Scene>

@@ -40,7 +40,7 @@ public class FriendshipFileRepository extends AbstractFileRepository<FriendshipI
     /// @return the parsed Friendship
     @Override
     String createEntityAsString(Friendship friendship) {
-        return friendship.getID().getFirst() + ";" + friendship.getID().getSecond() + ";" + friendship.getDateTime() ;
+        return friendship.getId().getFirst() + ";" + friendship.getId().getSecond() + ";" + friendship.getDateTime() ;
     }
 }
 

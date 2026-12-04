@@ -4,6 +4,8 @@ import Domain.Entities.FriendRequest;
 import Domain.Entities.Friendship;
 import Domain.Entities.User;
 import Repository.Exceptions.PersistenceException;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 
 import java.io.IOException;
@@ -20,6 +22,8 @@ import javafx.scene.control.TableView;
 public class MainWindowController {
     private Properties properties;
     long pageSize = 0;
+    long totalPages = 0;
+//    User
 
     @FXML private TableView<User> usersTable;
     @FXML private TableColumn<User, Long> idColumnUsers;
@@ -29,6 +33,8 @@ public class MainWindowController {
     @FXML private Button nextButtonUsers;
     @FXML private Label pageLabelUsers;
     @FXML private Button addButtonUsers;
+    @FXML private Button editButtonUsers;
+    @FXML private Button deleteButtonUsers;
 
     @FXML private TableView<Friendship> friendshipsTable;
     @FXML private TableColumn<User, Long> idColumnFriendships;
@@ -38,6 +44,7 @@ public class MainWindowController {
     @FXML private Button prevButtonFriendships;
     @FXML private Button nextButtonFriendships;
     @FXML private Label pageLabelFriendships;
+    @FXML private Button deleteButtonFriendships;
 
     @FXML private TableView<FriendRequest> friendRequestsTable;
     @FXML private TableColumn<User, String> firstNameFriendRequests;
@@ -45,20 +52,22 @@ public class MainWindowController {
     @FXML private Button prevButtonFriendRequests;
     @FXML private Button nextButtonFriendRequests;
     @FXML private Label pageLabelFriendRequests;
+    @FXML private Button addButtonFriendRequests;
+    @FXML private Button editButtonFriendRequests;
+    @FXML private Button deleteButtonFriendRequests;
 
-    @FXML private Button addButton;
-    @FXML private Button updateButton;
-    @FXML private Button deleteButton;
-
+    public ObservableList<User> usersModel = FXCollections.observableArrayList();
 
     public MainWindowController() {
         initialize();
     }
     public void initialize(){
+
         try(InputStream stream = getClass().getClassLoader().getResourceAsStream("config.properties")){
             this.properties = new Properties();
             properties.load(stream);
             pageSize = Long.parseLong(properties.getProperty("db.pageSize"));
+//            totalPages =
 
         }catch(IOException e){
             throw new PersistenceException("Nothing in config files");

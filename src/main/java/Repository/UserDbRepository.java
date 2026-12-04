@@ -44,7 +44,7 @@ public class UserDbRepository extends InMemoryRepository<String, User> implement
         if (user == null)
             throw new IllegalArgumentException("entity must be not null");
         validator.validate(user);
-        if (findOne(user.getID()).isPresent())
+        if (findOne(user.getId()).isPresent())
             return Optional.of(user);
         String sql = "INSERT INTO users (first_name, last_name) VALUES (?, ?)";
         try (Connection connection = DriverManager.getConnection(url, username, password);
@@ -74,7 +74,7 @@ public class UserDbRepository extends InMemoryRepository<String, User> implement
              PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, user.getFirstName());
             ps.setString(2, user.getLastName());
-            ps.setLong(3, Long.parseLong(user.getID()));
+            ps.setLong(3, Long.parseLong(user.getId()));
             int randuri = ps.executeUpdate();
             return randuri == 0 ? Optional.of(user) : Optional.empty();
         } catch (SQLException e) {

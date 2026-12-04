@@ -43,13 +43,13 @@ public class Friendship extends Entity<FriendshipID>{
     ///
     /// @return The ID of the first user in the friendship
     public String getFirstUserID(){
-        return this.getID().getFirst();
+        return this.getId().getFirst();
     }
 
     ///
     /// @return The ID of the second user in the friendship
     public String getSecondUserID(){
-        return this.getID().getSecond();
+        return this.getId().getSecond();
     }
 
     ///
@@ -85,8 +85,8 @@ public class Friendship extends Entity<FriendshipID>{
             return false;
         }
         Friendship friendshipObj = (Friendship) obj;
-        return (Objects.equals(this.getID().getFirst(), friendshipObj.getID().getFirst()) && Objects.equals(this.getID().getSecond(), friendshipObj.getID().getSecond())) ||
-                (Objects.equals(this.getID().getFirst(), friendshipObj.getID().getSecond()) && Objects.equals(this.getID().getSecond(), friendshipObj.getID().getFirst()));
+        return (Objects.equals(this.getId().getFirst(), friendshipObj.getId().getFirst()) && Objects.equals(this.getId().getSecond(), friendshipObj.getId().getSecond())) ||
+                (Objects.equals(this.getId().getFirst(), friendshipObj.getId().getSecond()) && Objects.equals(this.getId().getSecond(), friendshipObj.getId().getFirst()));
     }
 
     ///

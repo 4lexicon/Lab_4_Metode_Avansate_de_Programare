@@ -95,11 +95,11 @@ public class NetworkService {
     private Map<String, List<String>> getAdjacencyList(){
         return usrv.stream()
                 .collect(Collectors
-                        .toMap(User::getID,
+                        .toMap(User::getId,
                                 user -> fsrv.stream()
-                                        .filter(f -> Objects.equals(f.getFirstUserID(), user.getID())
-                                                || Objects.equals(f.getSecondUserID(), user.getID()))
-                                        .map(f -> f.getOtherUserID(user.getID()))
+                                        .filter(f -> Objects.equals(f.getFirstUserID(), user.getId())
+                                                || Objects.equals(f.getSecondUserID(), user.getId()))
+                                        .map(f -> f.getOtherUserID(user.getId()))
                                         .collect(Collectors.toList())));
     }
 

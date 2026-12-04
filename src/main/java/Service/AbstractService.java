@@ -31,7 +31,7 @@ public abstract class AbstractService<ID, E extends Entity<ID>> implements Servi
     /// Removes the object with the identifier equal to id, if possible
     /// @param id Identifier of the object to be removed
     /// @throws ServiceException otherwise
-    public void remove(ID id){
+    public Optional<E> remove(ID id){
 //        try{
 //            Optional<E> result = repo.remove(id);
 //        } catch (PersistenceException | RepositoryException e) {
@@ -41,6 +41,7 @@ public abstract class AbstractService<ID, E extends Entity<ID>> implements Servi
         if(result.isEmpty()){
             throw new ServiceException("Nu exista obiect cu id-ul " + id);
         }
+        return result;
     }
 
     ///

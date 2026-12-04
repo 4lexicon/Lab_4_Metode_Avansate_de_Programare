@@ -39,12 +39,12 @@ public class UI {
                 case "a":
                     System.out.print("ID's for all Users: ");
                     nsrv.getAllUsers().forEach(user ->
-                        System.out.print( user.getID() + ", ")
+                        System.out.print( user.getId() + ", ")
                     );
                     System.out.println();
                     System.out.print("ID's for all friendships:\n");
                     nsrv.getAllFriendsihps().forEach( friendship ->
-                        System.out.print("(" + friendship.getID().getFirst() + ", " + friendship.getID().getSecond() +")" + "\n")
+                        System.out.print("(" + friendship.getId().getFirst() + ", " + friendship.getId().getSecond() +")" + "\n")
                     );
                     System.out.println();
                     break;
@@ -139,7 +139,7 @@ public class UI {
                         Page<User> pageWithUsers = nsrv.findAllUsersOnPage(pageNumber);
 
                         for(User user : pageWithUsers.elementsOnPage()){
-                            System.out.println("ID: " + user.getID() + " First Name: " + user.getFirstName() + " Last Name: " + user.getLastName());
+                            System.out.println("ID: " + user.getId() + " First Name: " + user.getFirstName() + " Last Name: " + user.getLastName());
                         }
 
                         System.out.println("Page " + pageNumber + " of " + totalNumberOfPages);

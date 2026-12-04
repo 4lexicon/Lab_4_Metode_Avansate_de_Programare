@@ -2,7 +2,6 @@ package Domain.Validators;
 
 import Domain.Entities.Friendship;
 import Domain.Entities.User;
-import Domain.Validators.Exceptions.InvalidFriendshipException;
 import Domain.Validators.Exceptions.ValidationException;
 import Repository.RepositoryInterface;
 
@@ -25,16 +24,16 @@ public class FriendshipValidator extends AbstractValidator<Friendship> {
     @Override
     public void validate(Friendship friendship){
         super.validate();
-        if(friendship.getID().getFirst().isEmpty() || friendship.getID().getSecond().isEmpty()) {
+        if(friendship.getId().getFirst().isEmpty() || friendship.getId().getSecond().isEmpty()) {
             errors.append("Numele nu poate fi gol.\n");
         }
-        if(friendship.getID().getFirst().contains(" ") || friendship.getID().getSecond().contains(" ")){
+        if(friendship.getId().getFirst().contains(" ") || friendship.getId().getSecond().contains(" ")){
             errors.append("Numele nu poate contine spatii.\n");
         }
-        if(Objects.equals(friendship.getID().getFirst(), friendship.getID().getSecond())) {
+        if(Objects.equals(friendship.getId().getFirst(), friendship.getId().getSecond())) {
             errors.append("Nu se poate imprietenii cu el/ea insusi/insasi\n");
         }
-        if(!userRepo.exists(friendship.getID().getFirst()) || !userRepo.exists(friendship.getID().getSecond())){
+        if(!userRepo.exists(friendship.getId().getFirst()) || !userRepo.exists(friendship.getId().getSecond())){
             errors.append("One of the users does not exist!\n");
         }
         if(!errors.isEmpty()){

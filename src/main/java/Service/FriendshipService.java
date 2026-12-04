@@ -43,9 +43,9 @@ public class FriendshipService extends AbstractService<FriendshipID, Friendship>
     /// @param userID Identifier of the user whose friendships are to be removed
     public void removeAllFriendshipsWith(String userID) {
 
-        repo.stream().filter(f -> Objects.equals(f.getID().getFirst(), userID) ||
-                Objects.equals(f.getID().getSecond(), userID))
-                .map(Friendship::getID) // sau chiar Entity::ID
+        repo.stream().filter(f -> Objects.equals(f.getId().getFirst(), userID) ||
+                Objects.equals(f.getId().getSecond(), userID))
+                .map(Friendship::getId) // sau chiar Entity::ID
                 .collect(Collectors.toList())
                 .forEach(repo::remove);
     }

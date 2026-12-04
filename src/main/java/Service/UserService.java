@@ -37,7 +37,7 @@ public class UserService extends AbstractService<String, User> implements Servic
     /// @param firstName First name of the User to be added
     /// @param lastName First name of the User to be added
     /// @throws ServiceException otherwise
-    public void add(String firstName, String lastName){
+    public User add(String firstName, String lastName){
         try{
 
 //            String id = java.util.UUID.randomUUID().toString().substring(0, 4);
@@ -46,11 +46,20 @@ public class UserService extends AbstractService<String, User> implements Servic
             User user = new User(id, firstName, lastName);
             val.validate(user);
 
-            repo.add(user);
+            Optional<User> userReturned = repo.add(user);
+            if(userReturned.isPresent()) return userReturned.get();
+            else return user;
 
         }catch (ValidationException iue){
             throw new ServiceException(iue.getMessage());
         }
+    }
+
+    public User update(String id, String firstName, String lastName){
+        User user = new User(id, firstName, lastName);
+        Optional<User> optionalUser = repo.update(user);
+        if(optionalUser.isPresent()) return optionalUser.get();
+        else return user;
     }
 
     ///

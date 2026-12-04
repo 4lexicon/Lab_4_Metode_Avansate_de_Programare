@@ -1,7 +1,6 @@
 package Repository;
 
 import Domain.Entities.User;
-import Domain.Validators.UserValidator;
 import Domain.Validators.ValidatorInterface;
 
 public class UserFileRepository extends AbstractFileRepository<String, User>    {
@@ -26,7 +25,7 @@ public class UserFileRepository extends AbstractFileRepository<String, User>    
     /// @return the string created from the parsed User
     @Override
     String createEntityAsString(User user) {
-        return user.getID() + ";" + user.getFirstName() + ";" + user.getLastName();
+        return user.getId() + ";" + user.getFirstName() + ";" + user.getLastName();
     }
 
 }

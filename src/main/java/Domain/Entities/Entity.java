@@ -17,7 +17,7 @@ public abstract class Entity<T> {
 
     ///
     /// @return The identifier of the object
-    public T getID() {
+    public T getId() {
         return ID;
     }
 
@@ -41,13 +41,13 @@ public abstract class Entity<T> {
             return false;
         }
         Entity<?> entityIDobj = (Entity<?>) obj;
-        return (Objects.equals(this.getID(), entityIDobj.getID()));
+        return (Objects.equals(this.getId(), entityIDobj.getId()));
     }
 
     ///
     /// @return The object's hashcode
     @Override
     public int hashCode() {
-        return Objects.hashCode(this.getID());
+        return Objects.hashCode(this.getId());
     }
 }

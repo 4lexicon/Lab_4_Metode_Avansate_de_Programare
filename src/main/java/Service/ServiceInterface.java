@@ -10,7 +10,7 @@ public interface ServiceInterface<ID, E>{
     ///
     /// Removes the object with the identifier id, if possible
     /// @param id the identifier of the object to be removed
-    void remove(ID id);
+    Optional<E> remove(ID id);
 
     ///
     /// @return all the objects to be worked with (from repository etc.)

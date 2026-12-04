@@ -54,6 +54,6 @@ public class User extends Entity<String>{
             return false;
         }
         User userObj = (User) obj;
-        return Objects.equals(this.getID(), userObj.getID());
+        return Objects.equals(this.getId(), userObj.getId());
     }
 }

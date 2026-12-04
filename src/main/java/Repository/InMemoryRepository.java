@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Predicate;
 
 ///
 /// @param <ID> data type of the identifier of the objects to be stored in the repository
@@ -60,7 +59,7 @@ public class InMemoryRepository<ID, E extends Entity<ID>> implements RepositoryI
             throw new IllegalArgumentException("Illegal argument: " + e);
         }
         validator.validate(e);
-        if(this.exists(e.getID())){
+        if(this.exists(e.getId())){
             throw new PersistenceException("Entity already exists\n", new IOException("Entity already exists"));
         }
             elements.add(e); // merge bine?
@@ -88,7 +87,7 @@ public class InMemoryRepository<ID, E extends Entity<ID>> implements RepositoryI
 //        if(entity.isEmpty()){
 //            throw new PersistenceException("User with this ID does not exist\n");
 //        }
-        elements.removeIf(e -> Objects.equals(e.getID(), id));
+        elements.removeIf(e -> Objects.equals(e.getId(), id));
         return entity;
     }
 
