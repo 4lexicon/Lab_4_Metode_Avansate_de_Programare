@@ -16,15 +16,15 @@ import java.util.Optional;
 public abstract class AbstractService<ID, E extends Entity<ID>> implements ServiceInterface<ID, E>, Observable {
 
     RepositoryInterface<ID, E> repo;
-    ValidatorInterface<E> val;
+//    ValidatorInterface<E> val;
     List<Observer> observerList = new ArrayList<>();
 
     ///
     /// @param foreignInterface The interface to be used in the service
-    /// @param foreignValidator The validator to be used in the service
-    AbstractService(RepositoryInterface<ID, E> foreignInterface, ValidatorInterface<E> foreignValidator){
+    /*/// @param foreignValidator The validator to be used in the service*/
+    AbstractService(RepositoryInterface<ID, E> foreignInterface/*, ValidatorInterface<E> foreignValidator*/){
         this.repo = foreignInterface;
-        this.val = foreignValidator;
+//        this.val = foreignValidator;
     }
 
     ///

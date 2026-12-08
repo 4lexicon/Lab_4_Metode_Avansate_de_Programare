@@ -18,20 +18,20 @@ import java.util.stream.Stream;
 public class FriendshipService extends AbstractService<FriendshipID, Friendship> {
     ///
     /// @param foreignInterface Interface to be used in the service
-    /// @param foreignValidator Validator to be used in the service
-    public FriendshipService(RepositoryInterface<FriendshipID, Friendship> foreignInterface, ValidatorInterface<Friendship> foreignValidator) {
-        super(foreignInterface, foreignValidator);
+    /*/// @param foreignValidator Validator to be used in the service*/
+    public FriendshipService(RepositoryInterface<FriendshipID, Friendship> foreignInterface/*, ValidatorInterface<Friendship> foreignValidator*/) {
+        super(foreignInterface/*, foreignValidator*/);
     }
 
     ///
     /// Adds a Friendship with the identifier fID, if possible
     /// @param fID Identifier of the Friendship to be added
     /// @throws ServiceException otherwise
-    public void add(FriendshipID fID) {
+    public Optional<Friendship> add(FriendshipID fID) {
         try {
             Friendship friendship = new Friendship(fID);
-            val.validate(friendship);
-            repo.add(friendship);
+//            val.validate(friendship);
+            return repo.add(friendship);
         } catch (PersistenceException fpe) {
             throw new ServiceException(fpe.getMessage());
         }

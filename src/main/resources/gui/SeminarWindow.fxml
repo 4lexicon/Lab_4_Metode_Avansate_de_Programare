@@ -14,7 +14,7 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10">
             <padding><Insets bottom="16" /></padding>
-            <Label styleClass="title" text="Movie Management" />
+            <Label styleClass="title" text="user Management" />
             <Region HBox.hgrow="ALWAYS" />
             <Button onAction="#onAdd" styleClass="primary" text="+ Add User" />
             <Button fx:id="updateButton" onAction="#onUpdate" text="Edit" />
@@ -22,8 +22,8 @@
         </HBox>
     </top>
     <center>
-        <TableView fx:id="movieTable">
-            <placeholder><Label text="No movies yet" /></placeholder>
+        <TableView fx:id="userTable">
+            <placeholder><Label text="No users yet" /></placeholder>
             <columns>
                 <TableColumn fx:id="idColumn" prefWidth="50" sortable="false" text="ID" />
                 <TableColumn fx:id="titleColumn" prefWidth="220" sortable="false" text="FIRST NAME" />

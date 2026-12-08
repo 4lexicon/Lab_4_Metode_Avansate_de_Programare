@@ -6,6 +6,7 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
+import java.net.URL;
 import java.util.Optional;
 
 /** Themed alerts, owned by the window of the given node. */
@@ -15,7 +16,12 @@ final class Alerts {
     static Optional<ButtonType> show(Node owner, Alert.AlertType type, String header, String message, ButtonType... buttons) {
         Alert alert = new Alert(type, message, buttons);
         alert.setHeaderText(header);
-        alert.getDialogPane().getStylesheets().add(Alerts.class.getResource("/course/style.css").toExternalForm());
+        URL url = Alerts.class.getResource("/gui/style.css");
+        if (url != null)
+            alert.getDialogPane().getStylesheets().add(url.toExternalForm());
+        else{
+            System.err.println("Resource /gui/style.css not found");
+        }
         Window window = owner.getScene() == null ? null : owner.getScene().getWindow();
         if (window != null) {
             alert.initOwner(window);

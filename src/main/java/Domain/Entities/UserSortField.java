@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 /**
- * The fields by which movies can be sorted. The name typed by the user is the
+ * The fields by which users can be sorted. The name typed by the user is the
  * lowercase name of the constant: id, title, director, year, duration.
  * The database column of each field is known only by the database repository.
  */

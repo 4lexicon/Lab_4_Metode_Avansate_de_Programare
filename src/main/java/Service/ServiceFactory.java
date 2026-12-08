@@ -24,7 +24,7 @@ public class ServiceFactory {
     private ServiceInterface<Long, FriendRequest> friendRequestServiceInterface = null;
 
     public ServiceFactory() {
-//        serviceMap.put(ServiceType.USER, () -> new UserService(new UserDbRepository(), new UserValidator()));
+//        serviceMap.put(ServiceType.USER, () -> new UserService(new UserDbRepository()));
 //        serviceMap.put(ServiceType.FRIENDSHIP, () -> ;
 //        serviceMap.put(ServiceType.FRIEND_REQUEST, () -> ;
 
@@ -32,15 +32,22 @@ public class ServiceFactory {
 
     public ServiceInterface<String, User> createUserService(RepositoryInterface<String, User> repositoryInterface){
         if(userServiceInterface == null){
-            userServiceInterface = new UserService(repositoryInterface, new UserValidator());
+            userServiceInterface = new UserService(repositoryInterface);
         }
         return userServiceInterface;
     }
 
-    public ServiceInterface<String, User> createFriendshipService(RepositoryInterface<FriendshipID, Friendship> repositoryInterface){
+    public ServiceInterface<FriendshipID, Friendship> createFriendshipService(RepositoryInterface<FriendshipID, Friendship> repositoryInterface){
         if(friendshipServiceInterface == null){
-            friendshipServiceInterface = new FriendshipService(repositoryInterface, new FriendshipValidator());
+            friendshipServiceInterface = new FriendshipService(repositoryInterface);
         }
+        return friendshipServiceInterface;
+    }
 
+    public ServiceInterface<Long, FriendRequest> createFriendRequestService(RepositoryInterface<Long, FriendRequest> repositoryInterface){
+        if(friendshipServiceInterface == null){
+            friendRequestServiceInterface = new FriendRequestService(repositoryInterface);
+        }
+        return friendRequestServiceInterface;
     }
 }

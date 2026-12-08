@@ -2,40 +2,42 @@ package helpers.Tuple;
 // could've used Tuple instead of FriendshipID pretty much everywhere
 import java.util.Objects;
 
-public class Tuple{
-    private String first;
-    private String second;
+public class Tuple<T1, T2>{
+    private T1 first;
+    private T2 second;
 
     ///
     /// @param first identitifier of the first entity
     /// @param second identitifier of the second entity
-    public Tuple(String first, String second) {
-        if(Long.parseLong(first) < (Long.parseLong(second))){
-            this.first = first;
-            this.second = second;
-        }
-        else{
-            this.first = second;
-            this.second = first;
-        }
+    public Tuple(T1 first, T2 second) {
+//        if(Long.parseLong(first) < (Long.parseLong(second))){
+//            this.first = first;
+//            this.second = second;
+//        }
+//        else{
+//            this.first = second;
+//            this.second = first;
+//        }
+        this.first = first;
+        this.second = second;
     }
 
     ///
     /// @param tuple identifier of the Tuple
-    public Tuple(Tuple tuple){
-        this.first = tuple.first;
-        this.second = tuple.second;
-    }
+//    public Tuple(Tuple tuple){
+//        this.first = tuple.first;
+//        this.second = tuple.second;
+//    }
 
     ///
     /// @return the identifier of the first person in the friendship
-    public String getFirst() {
+    public T1 getFirst() {
         return first;
     }
 
     ///
     /// @return the identifier of the second person in the friendship
-    public String getSecond() {
+    public T2 getSecond() {
         return second;
     }
 
@@ -54,8 +56,9 @@ public class Tuple{
             return false;
         }
         Tuple tupleObj = (Tuple) obj;
-        return (Objects.equals(this.first, tupleObj.first) && Objects.equals(this.second, tupleObj.second)) ||
-                (Objects.equals(this.first, tupleObj.second) && Objects.equals(this.second, tupleObj.first));
+//        return (this.first == tupleObj.first && this.second == tupleObj.second );
+        return (Objects.equals(this.first, tupleObj.first) && Objects.equals(this.second, tupleObj.second));// ||
+//                (Objects.equals(this.first, tupleObj.second) && Objects.equals(this.second, tupleObj.first));
     }
 
     ///

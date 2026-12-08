@@ -187,19 +187,23 @@ public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Fri
     /// @return a Page containing all the searched Friendships
     public Page<Friendship> findFriendsOnPage(Long userId, Pageable pageable){
         Collection<Friendship> friendships = new ArrayList<>();
-        long noOfElements = 0;
-        String sql = "SELECT DISTINCT id1, id2, friends_from, COUNT(*) OVER() FROM friendships JOIN users ON (id1 = ? OR id2 = ?) AND id = ? ORDER BY id1, id2 LIMIT ? OFFSET ?";
+        int noOfElements = 0;
+//        String sql = "SELECT DISTINCT id1, id2, friends_from, COUNT(*) OVER() FROM friendships JOIN users ON (id1 = ? OR id2 = ?) AND id = ? ORDER BY id1, id2 LIMIT ? OFFSET ?";
+        String sql = "SELECT DISTINCT id1, id2, friends_from, COUNT(*) OVER() FROM friendships JOIN users ON id = ? AND (id1 = id OR id2 = id) ORDER BY id1, id2 LIMIT ? OFFSET ?";
         try (Connection connection = DriverManager.getConnection(url, username, password);
              PreparedStatement ps = connection.prepareStatement(sql)) {
+//            ps.setLong(1, userId);
+//            ps.setLong(2, userId);
+//            ps.setLong(3, userId);
+//            ps.setLong(4, pageable.pageSize());
+//            ps.setLong(5, pageable.offset());
             ps.setLong(1, userId);
-            ps.setLong(2, userId);
-            ps.setLong(3, userId);
-            ps.setLong(4, pageable.pageSize());
-            ps.setLong(5, pageable.offset());
+            ps.setLong(2, pageable.pageSize());
+            ps.setLong(3, pageable.offset());
             ResultSet friendshipsResultSet = ps.executeQuery();
 
             while(friendshipsResultSet.next()){
-                noOfElements = friendshipsResultSet.getLong("count");
+                noOfElements = friendshipsResultSet.getInt("count");
                 Long id1 = friendshipsResultSet.getLong("id1");
                 Long id2 = friendshipsResultSet.getLong("id2");
                 Timestamp timestamp = friendshipsResultSet.getTimestamp("friends_from");
@@ -214,7 +218,7 @@ public class FriendshipDbRepository extends InMemoryRepository<FriendshipID, Fri
             }
 
 //            System.out.println(noOfElements);
-            return new Page<>(friendships, noOfElements);
+            return new Page<>(friendships, noOfElements, pageable);
         } catch (SQLException e) {
             throw new RepositoryException("Eroare la findFriendsOnPage: " + e.getMessage(), e);
         }

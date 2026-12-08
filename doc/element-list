@@ -1,12 +1,16 @@
-unnamed package
+module:my.javafx.app
 Domain.Criteria
 Domain.Entities
 Domain.Validators
 Domain.Validators.Exceptions
+helpers.ObserverPattern
+helpers.paging
+helpers.Tuple
+main
 Repository
 Repository.Exceptions
 Service
 Service.Exceptions
 Tests
-UI
-helpers.paging
+utilitary.controllers
+utilitary.controllers.sorters

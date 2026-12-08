@@ -1,3 +1,4 @@
+/*
 package UI;
 import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
@@ -173,7 +174,9 @@ public class UI {
                             System.out.println("ID1: " + friendship.getFirstUserID() + " ID2: " + friendship.getSecondUserID() + " since " + friendship.getDateTime());
                         }
 
-                        System.out.println("Page " + /*(totalNumberOfPagesFriendships == 0 ? 0 : pageNumberFriendships)*/ pageNumberFriendships + " of " + totalNumberOfPagesFriendships);
+                        System.out.println("Page " + */
+/*(totalNumberOfPagesFriendships == 0 ? 0 : pageNumberFriendships)*//*
+ pageNumberFriendships + " of " + totalNumberOfPagesFriendships);
                         String nextOrPrevious = myScanner.nextLine();
                         if (Objects.equals(nextOrPrevious, "n")) {
                             pageNumberFriendships++;
@@ -191,3 +194,4 @@ public class UI {
     }
 
 }
+*/

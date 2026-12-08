@@ -1,3 +1,4 @@
+/*
 package Service;
 
 import Domain.Entities.Friendship;
@@ -239,3 +240,4 @@ public class NetworkService {
     }
 
 }
+*/

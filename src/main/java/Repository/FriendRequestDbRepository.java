@@ -2,16 +2,18 @@ package Repository;
 
 import Domain.Criteria.FriendRequestStatusType;
 import Domain.Entities.FriendRequest;
+import Domain.Entities.Friendship;
+import Domain.Entities.FriendshipID;
+import Domain.Validators.ValidatorInterface;
 import Repository.Exceptions.RepositoryException;
+import helpers.paging.Page;
+import helpers.paging.Pageable;
 
 import java.sql.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
-public class FriendRequestDbRepository /*extends InMemoryRepository<Long, FriendRequest>*/ implements RepositoryInterface<Long, FriendRequest>{
+public class FriendRequestDbRepository extends InMemoryRepository<Long, FriendRequest> implements RepositoryInterface<Long, FriendRequest>{
     String url, username,  password;
 
 //    ///
@@ -20,30 +22,51 @@ public class FriendRequestDbRepository /*extends InMemoryRepository<Long, Friend
 //        super(validator);
 //    }
 
+    public FriendRequestDbRepository(ValidatorInterface<FriendRequest> validator, String url, String username, String password) {
+        super(validator);
+        this.url = url;
+        this.username = username;
+        this.password = password;
+    }
+
     ///
-    /// @param friendRequestId the pseudo id of the element to be found
+    /// @param from_id the id of the user who sent the friend request
+    /// @param to_id the id of the user who received the friend request
     /// @return the element, if found, empty otherwise
-    @Override
-    public Optional<FriendRequest> findOne(Long friendRequestId){
+//    @Override
+
+    ///
+    /// @param from_id id of from_user
+    /// @param to_id id of to_user
+    /// @return optional of friend request
+    public Optional<FriendRequest> findOne(String from_id, String to_id){
         return stream()
-                .filter(entity -> Objects.equals(entity.getId(), friendRequestId))
+                .filter(entity -> Objects.equals(entity.getFrom(), from_id) && Objects.equals(entity.getTo(), to_id)
+                || Objects.equals(entity.getFrom(), to_id) && Objects.equals(entity.getTo(), from_id))
                 .findFirst();
         // .orElse(null);
 
     }
 
-    @Override
-    public boolean exists(Long FriendRequestId) {
-        return findOne(FriendRequestId).isPresent();
+//    @Override
+
+    ///
+    /// @param from_id id of from_user
+    /// @param to_id id of to_user
+    /// @return true if the friend request exists, false otherwise
+    public boolean exists(String from_id, String to_id) {
+        return findOne(from_id, to_id).isPresent();
     }
 
-
+    ///
+    /// @param friendRequest Object to be added to the repository
+    /// @return empty if it was added, the friendRequest sent otherwise
     @Override
     public Optional<FriendRequest> add(FriendRequest friendRequest) {
         if (friendRequest == null)
             throw new IllegalArgumentException("entity must be not null");
-//        validator.validate(FriendRequest);
-        if (findOne(friendRequest.getId()).isPresent())
+        validator.validate(friendRequest);
+        if (findOne(friendRequest.getFrom(), friendRequest.getTo()).isPresent())
             return Optional.of(friendRequest);
         String sql = "INSERT INTO friend_requests (from_id, to_id, status, date) VALUES (?, ?, ?, ?)";
         try (Connection connection = DriverManager.getConnection(url, username, password);
@@ -60,11 +83,16 @@ public class FriendRequestDbRepository /*extends InMemoryRepository<Long, Friend
         return Optional.empty();
     }
 
-    @Override
-    public Optional<FriendRequest> remove(Long friendRequestId) {
-        if (friendRequestId == null)
+//    @Override
+
+    ///
+    /// @param from_id id of from_user
+    /// @param to_id id of to_user
+    /// @return  if the friend request exists, false otherwise
+    public Optional<FriendRequest> remove(String from_id, String to_id) {
+        if (from_id == null || to_id == null)
             throw new IllegalArgumentException("id must be not null!");
-        Optional<FriendRequest> gasit = findOne(friendRequestId);
+        Optional<FriendRequest> gasit = findOne(from_id, to_id);
         if (gasit.isEmpty())
             return gasit;
         try (Connection connection = DriverManager.getConnection(url, username, password);
@@ -79,18 +107,18 @@ public class FriendRequestDbRepository /*extends InMemoryRepository<Long, Friend
     }
 
     @Override
-    public Optional<FriendRequest> update(FriendRequest FriendRequest) {
-        if (FriendRequest == null)
+    public Optional<FriendRequest> update(FriendRequest friendRequest) {
+        if (friendRequest == null)
             throw new IllegalArgumentException("entity must be not null!");
-//        validator.validate(friendship);
+        validator.validate(friendRequest);
         String sql = "UPDATE friend_requests SET status = ? WHERE from_id = ? AND to_id = ?";
         try (Connection connection = DriverManager.getConnection(url, username, password);
              PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setString(1, String.valueOf(FriendRequest.getStatus()));
-            ps.setLong(2, Long.parseLong(FriendRequest.getFrom()));
-            ps.setLong(3, Long.parseLong(FriendRequest.getTo()));
+            ps.setString(1, String.valueOf(friendRequest.getStatus()));
+            ps.setLong(2, Long.parseLong(friendRequest.getFrom()));
+            ps.setLong(3, Long.parseLong(friendRequest.getTo()));
             int randuri = ps.executeUpdate();
-            return randuri == 0 ? Optional.of(FriendRequest) : Optional.empty();
+            return randuri == 0 ? Optional.of(friendRequest) : Optional.empty();
         } catch (SQLException e) {
             throw new RepositoryException("Eroare la update: " + e.getMessage(), e);
         }
@@ -121,7 +149,7 @@ public class FriendRequestDbRepository /*extends InMemoryRepository<Long, Friend
                 String from_id = resultSet.getString("from_id");
                 String to_id = resultSet.getString("to_id");
                 String status = resultSet.getString("status");
-                Timestamp timestamp = resultSet.getTimestamp("friends_from");
+                Timestamp timestamp = resultSet.getTimestamp("date");
 
                 FriendRequestStatusType friendRequestStatusType =  FriendRequestStatusType.valueOf(status);
                 FriendRequest FriendRequest = new FriendRequest(id, from_id, to_id, friendRequestStatusType, timestamp.toLocalDateTime());
@@ -132,4 +160,46 @@ public class FriendRequestDbRepository /*extends InMemoryRepository<Long, Friend
         }
         return FriendRequests;
     }
+
+    ///
+    /// @param userId the user whose received friend requests to be found
+    /// @param pageable the pageable which gives the rules
+    /// @return a Page containing all the searched friend requests
+    public Page<FriendRequest> findReceivedFriendRequestsOnPage(Long userId, Pageable pageable){
+        Collection<FriendRequest> friendRequests = new ArrayList<>();
+        int noOfElements = 0;
+        String sql = "SELECT DISTINCT friend_requests.id, from_id, status, date, COUNT(*) OVER() FROM friend_requests JOIN users ON users.id = ? AND (to_id = users.id) ORDER BY from_id LIMIT ? OFFSET ?";
+        try (Connection connection = DriverManager.getConnection(url, username, password);
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setLong(1, userId);
+            ps.setLong(2, pageable.pageSize());
+            ps.setLong(3, pageable.offset());
+            ResultSet friendRequestResultSet = ps.executeQuery();
+
+            while(friendRequestResultSet.next()){
+                noOfElements = friendRequestResultSet.getInt("count");
+
+                Long id = friendRequestResultSet.getLong("id");
+                Long from_id = friendRequestResultSet.getLong("from_id");
+                Long to_id = userId;
+
+                String statusTypeString = friendRequestResultSet.getString("status");
+                FriendRequestStatusType status = FriendRequestStatusType.valueOf(statusTypeString);
+
+                Timestamp timestamp = friendRequestResultSet.getTimestamp("date");
+
+                FriendRequest friendRequest = new FriendRequest(id, String.valueOf(from_id), String.valueOf(to_id), status, timestamp.toLocalDateTime());
+                friendRequests.add(friendRequest);
+//                System.out.println(friendship.getFirstUserID() + " " + friendship.getSecondUserID() + " ");
+
+            }
+
+//            System.out.println(noOfElements);
+            return new Page<>(friendRequests, noOfElements, pageable);
+        } catch (SQLException e) {
+            throw new RepositoryException("Eroare la findReceivedFriendRequestsOnPage: " + e.getMessage(), e);
+        }
+
+    }
+
 }

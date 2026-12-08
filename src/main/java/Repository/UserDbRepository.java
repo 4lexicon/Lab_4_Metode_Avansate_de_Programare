@@ -196,9 +196,9 @@ public class UserDbRepository extends InMemoryRepository<String, User> implement
             ResultSet selectedUsersResultSet = ps.executeQuery();
             ResultSet numberOfElementsResultSet = ps2.executeQuery();
 //            long totalNumberOfElements = Long.parseLong(numberOfElementsResultSet.toString());
-            long totalNumberOfElements = 0;
+            int totalNumberOfElements = 0;
             if(numberOfElementsResultSet.next())
-                totalNumberOfElements = numberOfElementsResultSet.getLong(1);
+                totalNumberOfElements = numberOfElementsResultSet.getInt(1);
             Collection<User> selectedUsers = new ArrayList<>();
             while(selectedUsersResultSet.next()){
                 Integer i = selectedUsersResultSet.getInt("id");
@@ -207,7 +207,7 @@ public class UserDbRepository extends InMemoryRepository<String, User> implement
                 User user = new User(i.toString(), first_name, last_name);
                 selectedUsers.add(user);
             }
-            return new Page<>(selectedUsers, totalNumberOfElements);
+            return new Page<>(selectedUsers, totalNumberOfElements, pageable);
         } catch (SQLException e) {
             throw new RepositoryException("Eroare la findAllOnPage: " + e.getMessage(), e);
         }

@@ -4,6 +4,7 @@ import Domain.Entities.FriendRequest;
 import Domain.Entities.Friendship;
 import Domain.Entities.FriendshipID;
 import Domain.Entities.User;
+import Domain.Validators.FriendRequestValidator;
 import Domain.Validators.FriendshipValidator;
 import Domain.Validators.UserValidator;
 import Repository.Exceptions.PersistenceException;
@@ -50,7 +51,7 @@ public class RepositoryFactory {
             friendshipMap.put(RepositoryType.DATABASE, () -> new FriendshipDbRepository(new FriendshipValidator(createUserRepository()), properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password")));
 
 
-            friendRequestMap.put(RepositoryType.DATABASE, () -> new FriendRequestDbRepository());
+            friendRequestMap.put(RepositoryType.DATABASE, () -> new FriendRequestDbRepository(new FriendRequestValidator(createFriendshipRepository()), properties.getProperty("db.url"), properties.getProperty("db.user"), properties.getProperty("db.password")));
 
 
         }

@@ -17,9 +17,9 @@ import java.util.stream.Stream;
 public class UserService extends AbstractService<String, User> implements ServiceInterface<String, User> {
     ///
     /// @param foreignInterface Interface to be used in the service
-    /// @param foreignValidator Validator to be used in the service
-    public UserService(RepositoryInterface<String, User> foreignInterface, ValidatorInterface<User> foreignValidator) {
-        super(foreignInterface, foreignValidator.andThen(t -> {
+    /*/// @param foreignValidator Validator to be used in the service*/
+    public UserService(RepositoryInterface<String, User> foreignInterface/*, ValidatorInterface<User> foreignValidator*/) {
+        super(foreignInterface/*, foreignValidator.andThen(t -> {
             if(t.getFirstName() != null &&
                     t.getLastName() != null &&
                     !t.getFirstName().isEmpty() &&
@@ -29,7 +29,7 @@ public class UserService extends AbstractService<String, User> implements Servic
                 if(!Character.isUpperCase(t.getFirstName().charAt(0)) || !Character.isUpperCase(t.getLastName().charAt(0))) {
                     throw new ValidationException("Numele si prenumele trebuie sa inceapa cu litera mare");
                 }
-        }));
+        })*/);
     }
 
     ///
@@ -44,7 +44,7 @@ public class UserService extends AbstractService<String, User> implements Servic
             Random r  = new Random();
             String id = Long.toString(r.nextLong(10000));
             User user = new User(id, firstName, lastName);
-            val.validate(user);
+//            val.validate(user);
 
             Optional<User> userReturned = repo.add(user);
             if(userReturned.isPresent()) return userReturned.get();
